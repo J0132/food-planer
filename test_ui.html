@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI Test - Планировщик Покупок</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .test-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 30px; }
+        h1 { color: #667eea; margin-bottom: 20px; }
+        .test-section { margin: 30px 0; padding: 20px; background: #f8f9fa; border-radius: 12px; }
+        .test-section h2 { color: #333; margin-bottom: 15px; font-size: 1.2rem; }
+        .button-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+        button { padding: 12px 24px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; transition: all 0.3s; }
+        .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .btn-secondary { background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%); color: #333; }
+        .btn-danger { background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%); color: white; }
+        button:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4); }
+        .remove-btn-test { background: #ff6b6b; color: white; border: none; border-radius: 4px; width: 24px; height: 24px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .remove-btn-test:hover { background: #ee5a5a; transform: scale(1.1); }
+        .card-test { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin: 10px 0; border-left: 4px solid #667eea; }
+        .priority-badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+        .priority-high { background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%); color: #c62828; }
+        .priority-medium { background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); color: #ef6c00; }
+        .priority-low { background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); color: #2e7d32; }
+        input[type="text"], input[type="number"], select { width: 100%; padding: 12px 14px; border: 2px solid #e8e8e8; border-radius: 10px; font-size: 14px; background: #fafafa; margin: 5px 0; }
+        input:focus, select:focus { outline: none; border-color: #667eea; background: white; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
+        .checkbox-item { display: flex; align-items: center; padding: 12px 16px; border: 1px solid #f0f0f0; border-radius: 8px; margin: 8px 0; cursor: pointer; transition: all 0.2s; }
+        .checkbox-item:hover { background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%); }
+        .checkbox-item input { width: 20px; height: 20px; margin-right: 15px; accent-color: #667eea; }
+        .day-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin: 20px 0; }
+        .day-column { background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%); border-radius: 12px; padding: 15px; min-height: 150px; border: 2px solid transparent; }
+        .day-column:hover { border-color: #e0e0e0; }
+        .day-dish { background: white; border: 1px solid #e8e8e8; border-radius: 8px; padding: 10px; margin: 8px 0; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+        .day-dish:hover { border-color: #667eea; }
+        .stat-panel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 20px 0; }
+        .stat-item { background: rgba(255,255,255,0.1); padding: 20px; border-radius: 12px; text-align: center; color: white; }
+        .stat-value { font-size: 2rem; font-weight: 800; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🎨 UI Components Test</h1>
+        
+        <div class="test-section">
+            <h2>🔘 Buttons</h2>
+            <div class="button-row">
+                <button class="btn-primary">Primary Button</button>
+                <button class="btn-secondary">Secondary Button</button>
+                <button class="btn-danger">Danger Button</button>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>❌ Remove Button (Fixed)</h2>
+            <div class="card-test">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>Sample Dish Item</span>
+                    <button class="remove-btn-test">×</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>🏷️ Priority Badges</h2>
+            <div class="button-row">
+                <span class="priority-badge priority-high">High ⭐</span>
+                <span class="priority-badge priority-medium">Medium</span>
+                <span class="priority-badge priority-low">Low</span>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>📝 Form Inputs</h2>
+            <input type="text" placeholder="Text Input (focused state on click)">
+            <input type="number" placeholder="Number Input">
+            <select><option>Select Option 1</option><option>Select Option 2</option></select>
+        </div>
+
+        <div class="test-section">
+            <h2>✅ Checkbox Items</h2>
+            <label class="checkbox-item"><input type="checkbox"> Milk - 1L</label>
+            <label class="checkbox-item"><input type="checkbox" checked> Bread - 500g</label>
+            <label class="checkbox-item"><input type="checkbox"> Eggs - 10pcs</label>
+        </div>
+
+        <div class="test-section">
+            <h2>📅 Week Planner Cards</h2>
+            <div class="day-grid">
+                <div class="day-column"><h4>Mon</h4><div class="day-dish">Oatmeal</div></div>
+                <div class="day-column"><h4>Tue</h4><div class="day-dish">Borscht</div></div>
+                <div class="day-column"><h4>Wed</h4></div>
+                <div class="day-column"><h4>Thu</h4></div>
+                <div class="day-column"><h4>Fri</h4></div>
+                <div class="day-column"><h4>Sat</h4></div>
+                <div class="day-column"><h4>Sun</h4></div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>📊 Stats Panel</h2>
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; border-radius: 16px;">
+                <div class="stat-panel">
+                    <div class="stat-item"><div class="stat-value">2500</div><div>Kcal/week</div></div>
+                    <div class="stat-item"><div class="stat-value">357</div><div>Avg/day</div></div>
+                    <div class="stat-item"><div class="stat-value">12</div><div>Dishes</div></div>
+                    <div class="stat-item"><div class="stat-value">28</div><div>Products</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.querySelectorAll('.remove-btn-test').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.parentElement.parentElement.remove();
+            });
+        });
+    </script>
+</body>
+</html>
